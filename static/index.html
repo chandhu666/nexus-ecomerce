@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexus Market & AI Hub - Enterprise Full-Stack E-Commerce Platform & Real-time Analytics Engine">
+  <title>Nexus Market | Enterprise E-Commerce & AI Analytics Suite</title>
+  
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FontAwesome & Chart.js CDNs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo" id="logoBtn">
+        <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+        <span class="gradient-text">NEXUS</span><span class="gradient-text-accent">MARKET</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-link active" data-view="storefront"><i class="fas fa-store"></i> Store</a>
+        <a href="#" class="nav-link" data-view="orders"><i class="fas fa-receipt"></i> Orders</a>
+        <a href="#" class="nav-link" data-view="admin"><i class="fas fa-box-open"></i> Inventory</a>
+        <a href="#" class="nav-link" data-view="analytics"><i class="fas fa-chart-line"></i> Analytics</a>
+        <a href="#" class="nav-link" data-view="docs"><i class="fas fa-code"></i> API Docs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-trigger" id="cartTriggerBtn">
+          <i class="fas fa-shopping-bag"></i> Cart
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="main-wrapper">
+
+    <!-- Hero Banner (Only on Storefront) -->
+    <section class="hero-banner">
+      <div>
+        <span class="hero-tag"><i class="fas fa-sparkles"></i> Next-Gen Commerce Suite</span>
+        <h1 class="hero-title">Elevate Your Tech Ecosystem</h1>
+        <p class="hero-subtitle">Discover premium wireless audio, wearable intelligence, and productivity gear powered by real-time inventory and instant digital delivery.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('productGrid').scrollIntoView({behavior:'smooth'})">
+            Explore Collection <i class="fas fa-arrow-right"></i>
+          </button>
+          <button class="btn-secondary" id="heroLearnMoreBtn">
+            <i class="fas fa-percent"></i> Code: NEXUS10
+          </button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-value">99.9%</span>
+          <span class="stat-label">Uptime SLA</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">&lt;50ms</span>
+          <span class="stat-label">API Latency</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">100%</span>
+          <span class="stat-label">REST Compliant</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Storefront Catalog -->
+    <section id="viewStorefront" class="view-section active">
+      <!-- Toolbar Filters -->
+      <div class="toolbar">
+        <div class="search-box">
+          <i class="fas fa-search icon"></i>
+          <input type="text" id="searchInput" placeholder="Search products by name, tag, or description...">
+        </div>
+
+        <div class="category-pills" id="categoryPills">
+          <!-- Dynamic Category Pills -->
+        </div>
+
+        <select id="sortSelect" class="select-control">
+          <option value="featured">Sort by: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+          <option value="newest">Newest Arrivals</option>
+        </select>
+      </div>
+
+      <!-- Product Cards Grid -->
+      <div class="product-grid" id="productGrid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: Orders History -->
+    <section id="viewOrders" class="view-section">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-family: var(--font-heading); margin-bottom: 0.5rem;">Customer Order History</h2>
+        <p style="color: var(--text-muted);">Real-time log of processed checkout transactions and digital receipts.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Order Code</th>
+              <th>Customer Info</th>
+              <th>Quantity</th>
+              <th>Total Paid</th>
+              <th>Fulfillment Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <!-- Injected via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Admin Product Inventory -->
+    <section id="viewAdmin" class="view-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+          <h2 style="font-family: var(--font-heading); margin-bottom: 0.5rem;">Inventory Control Center</h2>
+          <p style="color: var(--text-muted);">Manage catalog items, adjust stock count, and insert new products into SQLite database.</p>
+        </div>
+        <button class="btn-primary" id="openAddProductBtn">
+          <i class="fas fa-plus"></i> Add New Product
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <!-- Injected via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Executive Analytics -->
+    <section id="viewAnalytics" class="view-section">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-family: var(--font-heading); margin-bottom: 0.5rem;">Executive Business Intelligence</h2>
+        <p style="color: var(--text-muted);">Aggregated sales telemetry, revenue performance, and category distribution.</p>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald);">
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+          <span class="kpi-title">Gross Revenue</span>
+          <span class="kpi-value" id="kpiRevenue">$0.00</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: rgba(99, 102, 241, 0.2); color: var(--primary);">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <span class="kpi-title">Completed Orders</span>
+          <span class="kpi-value" id="kpiOrders">0</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: rgba(168, 85, 247, 0.2); color: var(--secondary);">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <span class="kpi-title">Average Order Value</span>
+          <span class="kpi-value" id="kpiAOV">$0.00</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: rgba(6, 182, 212, 0.2); color: var(--accent-cyan);">
+            <i class="fas fa-boxes"></i>
+          </div>
+          <span class="kpi-title">Total Units Sold</span>
+          <span class="kpi-value" id="kpiItemsSold">0</span>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3 class="chart-title"><i class="fas fa-chart-line" style="color:var(--accent-emerald);"></i> Weekly Revenue Velocity ($)</h3>
+          <canvas id="revenueTrendChart" height="220"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3 class="chart-title"><i class="fas fa-chart-pie" style="color:var(--secondary);"></i> Inventory Category Distribution</h3>
+          <canvas id="categoryDistributionChart" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-title"><i class="fas fa-trophy" style="color:var(--accent-amber);"></i> Top 5 Best Selling Products</h3>
+        <canvas id="topProductsChart" height="150"></canvas>
+      </div>
+    </section>
+
+    <!-- VIEW 5: REST API Documentation -->
+    <section id="viewDocs" class="view-section">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="font-family: var(--font-heading); margin-bottom: 0.5rem;">Developer API Reference</h2>
+        <p style="color: var(--text-muted);">Clean RESTful JSON interfaces exposed by Flask backend engine.</p>
+      </div>
+
+      <div class="api-card">
+        <div>
+          <span class="api-method method-get">GET</span>
+          <strong style="color:#fff;">/api/products</strong>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin:0.5rem 0;">Retrieve product list with optional filters (category, q, sort_by).</p>
+        <pre>curl -X GET "http://127.0.0.1:5000/api/products?category=Audio&sort_by=price-low"</pre>
+      </div>
+
+      <div class="api-card">
+        <div>
+          <span class="api-method method-post">POST</span>
+          <strong style="color:#fff;">/api/orders</strong>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin:0.5rem 0;">Process checkout payload, validate inventory, and generate digital invoice.</p>
+        <pre>{
+  "customer_name": "Alex Rivera",
+  "customer_email": "alex@example.com",
+  "shipping_address": "742 Evergreen Terrace",
+  "discount_amount": 10.0,
+  "items": [
+    {"product_id": 1, "quantity": 2}
+  ]
+}</pre>
+      </div>
+
+      <div class="api-card">
+        <div>
+          <span class="api-method method-get">GET</span>
+          <strong style="color:#fff;">/api/analytics</strong>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin:0.5rem 0;">Get real-time gross revenue, sales counts, top products, and category stats.</p>
+        <pre>curl -X GET "http://127.0.0.1:5000/api/analytics"</pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Drawer: Cart Slide-out -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h3 class="drawer-title"><i class="fas fa-shopping-bag"></i> Shopping Cart</h3>
+        <button class="close-btn" id="closeCartBtn"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="drawer-body" id="cartItemsContainer">
+        <!-- Cart Items Injected Here -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="coupon-box">
+          <input type="text" id="couponInput" placeholder="Promo code (Try NEXUS10)">
+          <button class="btn-secondary" id="applyCouponBtn">Apply</button>
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Promo Discount</span>
+          <span id="cartDiscount" style="color: var(--accent-pink);">-$0.00</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+
+        <button class="btn-primary" id="checkoutBtn" style="width: 100%; margin-top: 1rem;">
+          Proceed to Checkout <i class="fas fa-lock"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Checkout -->
+  <div class="modal-overlay" id="checkoutModalOverlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h3 style="font-family:var(--font-heading);"><i class="fas fa-credit-card"></i> Secure Checkout</h3>
+        <button class="close-btn" id="closeCheckoutBtn"><i class="fas fa-times"></i></button>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="custName" class="form-control" required placeholder="e.g. Alex Rivera">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="custEmail" class="form-control" required placeholder="alex@example.com">
+        </div>
+        <div class="form-group">
+          <label>Shipping Address</label>
+          <input type="text" id="custAddress" class="form-control" required placeholder="742 Evergreen Terrace, Springfield">
+        </div>
+        <div class="form-group">
+          <label>Payment Method (Simulated)</label>
+          <input type="text" class="form-control" value="•••• •••• •••• 4242 (Demo Direct Pay)" disabled style="opacity:0.7;">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:1rem;">
+          Complete Purchase & Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Order Invoice -->
+  <div class="modal-overlay" id="invoiceModalOverlay">
+    <div class="modal-card" id="invoiceContent">
+      <!-- Injected via JavaScript -->
+    </div>
+    <div style="position: absolute; top: 1.5rem; right: 1.5rem;">
+      <button class="close-btn" id="closeInvoiceBtn"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+  <!-- Modal: Add Product (Admin) -->
+  <div class="modal-overlay" id="addProductModalOverlay">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h3 style="font-family:var(--font-heading);"><i class="fas fa-box"></i> Add Catalog Item</h3>
+        <button class="close-btn" id="closeAddProductBtn"><i class="fas fa-times"></i></button>
+      </div>
+
+      <form id="addProductForm">
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="prodName" class="form-control" required placeholder="e.g. CyberDesk RGB Keyboard">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="prodCategory" class="form-control" required placeholder="e.g. Gaming, Audio, Electronics">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label>Price ($)</label>
+            <input type="number" step="0.01" id="prodPrice" class="form-control" required placeholder="129.99">
+          </div>
+          <div class="form-group">
+            <label>Original Price ($)</label>
+            <input type="number" step="0.01" id="prodOrigPrice" class="form-control" placeholder="159.99">
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label>Initial Stock</label>
+            <input type="number" id="prodStock" class="form-control" required value="50">
+          </div>
+          <div class="form-group">
+            <label>Badge Tag</label>
+            <input type="text" id="prodBadge" class="form-control" placeholder="e.g. New, Bestseller">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="url" id="prodImg" class="form-control" placeholder="https://images.unsplash.com/...">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="prodDesc" class="form-control" rows="3" placeholder="Detailed product specifications..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;">
+          Save Product to SQLite DB
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Product Quick Detail View -->
+  <div class="modal-overlay" id="productDetailModalOverlay">
+    <div class="modal-card" style="max-width: 700px;">
+      <div style="position: absolute; top: 1rem; right: 1rem; z-index: 10;">
+        <button class="close-btn" id="closeDetailBtn"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="productDetailContent">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Modular JavaScript Entrypoint -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
